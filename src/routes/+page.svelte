@@ -21,15 +21,18 @@
 
 	// Step 1: Declare reactive state variables
 	let inputValue = $state(data.initialColor || '');
-	let selectedMatch = $state<ColorMatchType | null>(null);
-	let multipleMatches = $state<ColorMatchType[]>([]);
-	let lastValidatedColor = $state<string | null>(null); // Track the last color we processed
 	let shareUrl = $state('');
 
 	// Step 2: Derived reactive values
 
 	// validatedColor updates automatically whenever inputValue changes
 	const validatedColor = $derived(inputValue.trim() ? extractHexColor(inputValue) : null);
+
+	// Derived rather than set in an effect, so the server renders matches for shared links
+	const matches = $derived(validatedColor ? findMultipleMatches(validatedColor, 8) : []);
+
+	// Clicking an alternative overrides this until the color changes
+	let selectedMatch = $derived<ColorMatchType | null>(matches[0] ?? null);
 
 	// isValidInput flag
 	const isValidInput = $derived(validatedColor !== null);
@@ -47,26 +50,6 @@
 			return `background: linear-gradient(135deg, ${validatedColor}15, ${validatedColor}25, ${validatedColor}10), linear-gradient(to bottom right, #ffffff, #f8fafc);`;
 		}
 		return '';
-	});
-
-	// Reactive effect: when validatedColor changes, update matches
-	$effect(() => {
-		if (validatedColor) {
-			// Only update matches if we have a new color
-			if (validatedColor !== lastValidatedColor) {
-				const matches = findMultipleMatches(validatedColor, 8);
-				multipleMatches = matches;
-				selectedMatch = matches[0] || null;
-				lastValidatedColor = validatedColor;
-			}
-		} else {
-			// Clear everything when no valid color
-			if (multipleMatches.length > 0 || selectedMatch !== null) {
-				multipleMatches = [];
-				selectedMatch = null;
-				lastValidatedColor = null;
-			}
-		}
 	});
 
 	// Update URL when color changes for better SEO and sharing
@@ -134,11 +117,7 @@
 			property="og:description"
 			content={`Convert ${validatedColor} to Tailwind CSS color ${selectedMatch.color.name}. ${selectedMatch.similarity.toFixed(1)}% match.`}
 		/>
-		<meta
-			property="og:image"
-			content={`${data.url}/api/og?color=${encodeURIComponent(validatedColor)}&match=${encodeURIComponent(selectedMatch.color.name)}`}
-		/>
-		<meta property="og:url" content={`${data.url}/${encodeURIComponent(validatedColor)}`} />
+		<meta property="og:url" content={data.url} />
 
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -150,21 +129,6 @@
 			name="twitter:description"
 			content={`Convert ${validatedColor} to Tailwind CSS color ${selectedMatch.color.name}.`}
 		/>
-		<meta
-			name="twitter:image"
-			content={`${data.url}/api/og?color=${encodeURIComponent(validatedColor)}&match=${encodeURIComponent(selectedMatch.color.name)}`}
-		/>
-
-		<!-- Structured Data (JSON-LD) -->
-		<script type="application/ld+json">
-			{JSON.stringify({
-				"@context": "https://schema.org",
-				"@type": "WebPage",
-				"name": `Tailwind Color Matcher | ${validatedColor} → ${selectedMatch.color.name}`,
-				"description": `Convert ${validatedColor} to Tailwind CSS color ${selectedMatch.color.name}.`,
-				"url": `${data.url}/${encodeURIComponent(validatedColor)}`
-			})}
-		</script>
 	{:else}
 		<title>Tailwind Color Matcher | Convert HEX to Tailwind CSS Colors</title>
 		<meta
@@ -280,7 +244,7 @@
 					{#if selectedMatch}
 						<ColorMatch originalColor={validatedColor} match={selectedMatch} />
 						<MultipleMatches
-							matches={multipleMatches}
+							{matches}
 							onSelectMatch={(match) => handleSelectMatch(match)}
 							{selectedMatch}
 						/>
