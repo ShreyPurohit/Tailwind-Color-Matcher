@@ -2,7 +2,7 @@
 
 Find the closest Tailwind CSS color to any hex color, then copy the class you need.
 
-**[Open the app](https://tailwind-color-matcher-delta.vercel.app/)**
+**[Open the app](https://hextotailwind.vercel.app/)**
 
 For example, `#54A0FF` is closest to `blue-400`, so you can copy `bg-blue-400`, `text-blue-400` or `border-blue-400`.
 
