@@ -29,6 +29,9 @@
 		"figma",
 		"ui-consistency"
 	],
+	"engines": {
+		"node": "24.x"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
