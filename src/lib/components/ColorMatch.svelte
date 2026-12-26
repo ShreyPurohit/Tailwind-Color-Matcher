@@ -1,190 +1,144 @@
 <script lang="ts">
 	import type { ColorMatchProps } from '#lib/types/color.ts';
-	import { Check, Copy, ExternalLink, Zap } from 'lucide-svelte';
+	import { Check, Copy, ExternalLink } from 'lucide-svelte';
 
 	let { originalColor, match }: ColorMatchProps = $props();
-	let copiedField = $state<string | null>(null);
 
-	async function copyToClipboard(text: string, field: string) {
+	// Full class names, so each one can be copied with a single click
+	const classNames = $derived(
+		['bg', 'text', 'border'].map((utility) => `${utility}-${match.color.name}`)
+	);
+
+	let copiedText = $state<string | null>(null);
+	let copyFailed = $state(false);
+	let resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+	async function copyToClipboard(text: string) {
+		clearTimeout(resetTimer);
 		try {
 			await navigator.clipboard.writeText(text);
-			copiedField = field;
-			setTimeout(() => (copiedField = null), 2000);
-		} catch (error) {
-			console.error('Failed to copy to clipboard:', error);
+			copiedText = text;
+			copyFailed = false;
+			resetTimer = setTimeout(() => (copiedText = null), 2000);
+		} catch {
+			copiedText = null;
+			copyFailed = true;
 		}
 	}
 
 	function getSimilarityColor(similarity: number): string {
-		if (similarity === 100) return 'text-green-700 bg-green-100 border-green-200';
-		if (similarity >= 90) return 'text-green-600 bg-green-100 border-green-200';
-		if (similarity >= 75) return 'text-blue-600 bg-blue-100 border-blue-200';
-		if (similarity >= 60) return 'text-yellow-600 bg-yellow-100 border-yellow-200';
-		return 'text-orange-600 bg-orange-100 border-orange-200';
+		if (similarity >= 90) return 'text-green-800 bg-green-100 border-green-200';
+		if (similarity >= 75) return 'text-blue-800 bg-blue-100 border-blue-200';
+		if (similarity >= 60) return 'text-yellow-800 bg-yellow-100 border-yellow-200';
+		return 'text-orange-800 bg-orange-100 border-orange-200';
 	}
 
 	function getSimilarityLabel(similarity: number): string {
-		if (similarity === 100) return 'Perfect Match';
+		if (similarity === 100) return 'Exact Match';
 		if (similarity >= 90) return 'Excellent Match';
 		if (similarity >= 75) return 'Good Match';
 		if (similarity >= 60) return 'Fair Match';
 		return 'Approximate Match';
 	}
-
-	const isExactMatch = $derived(match.distance === 0);
 </script>
 
-<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-	<div class="mb-6 flex flex-wrap items-center gap-3">
-		<Zap class="h-5 w-5 {isExactMatch ? 'text-green-500' : 'text-blue-500'}" />
-		<h3 class="text-lg font-semibold text-gray-900">
-			{isExactMatch ? 'Perfect Color Match Found' : 'Color Match Found'}
-		</h3>
+{#snippet copyIcon(text: string)}
+	{#if copiedText === text}
+		<Check class="h-4 w-4 flex-shrink-0 text-green-700" aria-hidden="true" />
+	{:else}
+		<Copy class="h-4 w-4 flex-shrink-0 text-gray-600" aria-hidden="true" />
+	{/if}
+{/snippet}
+
+{#snippet swatch(title: string, hex: string)}
+	<div class="space-y-3">
+		<h4 class="font-medium text-gray-700">{title}</h4>
 		<div
+			class="h-24 w-full rounded-lg border-2 border-gray-200 shadow-inner"
+			style="background-color: {hex}"
+		></div>
+		<button
+			type="button"
+			onclick={() => copyToClipboard(hex)}
+			aria-label="Copy {hex}"
+			class="flex w-full items-center justify-between rounded-lg bg-gray-50 px-3 py-2 font-mono text-sm text-gray-700 transition-colors hover:bg-gray-100"
+			translate="no"
+		>
+			{hex}
+			{@render copyIcon(hex)}
+		</button>
+	</div>
+{/snippet}
+
+<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+	<p class="text-sm text-gray-600">Tailwind color</p>
+	<div class="mt-1 mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+		<div class="flex items-center gap-1">
+			<h3 class="text-2xl font-bold text-gray-900" translate="no">{match.color.name}</h3>
+			<button
+				type="button"
+				onclick={() => copyToClipboard(match.color.name)}
+				aria-label="Copy {match.color.name}"
+				class="rounded-lg p-2 transition-colors hover:bg-gray-100"
+			>
+				{@render copyIcon(match.color.name)}
+			</button>
+		</div>
+		<span
 			class={[
 				'rounded-full border px-3 py-1 text-xs font-medium',
 				getSimilarityColor(match.similarity)
 			]}
 		>
 			{getSimilarityLabel(match.similarity)} ({match.similarity.toFixed(1)}%)
-		</div>
-		{#if isExactMatch}
-			<div
-				class="flex items-center gap-1 rounded-full border border-green-200 bg-green-50 px-2 py-1 text-xs text-green-600"
+		</span>
+	</div>
+
+	<div class="grid gap-2 sm:grid-cols-3" role="group" aria-label="Copy a class name">
+		{#each classNames as className (className)}
+			<button
+				type="button"
+				onclick={() => copyToClipboard(className)}
+				aria-label="Copy {className}"
+				class="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-gray-300 bg-white px-3 py-3 font-mono text-sm font-semibold text-gray-900 transition-colors hover:border-gray-400 hover:bg-gray-50"
+				translate="no"
 			>
-				<Check class="h-3 w-3" />
-				Exact Match
-			</div>
+				<span class="truncate">{className}</span>
+				{@render copyIcon(className)}
+			</button>
+		{/each}
+	</div>
+
+	<!-- Stays in the page so screen readers announce changes to it -->
+	<p role="status" class={copyFailed ? 'mt-2 text-sm text-red-700' : 'sr-only'}>
+		{#if copyFailed}
+			Your browser blocked copying. Allow clipboard access for this site, then try again.
+		{:else if copiedText}
+			Copied {copiedText}
 		{/if}
+	</p>
+
+	{#if match.color.minVersion}
+		<p class="mt-3 text-sm text-gray-600">
+			Needs Tailwind CSS {match.color.minVersion} or later
+		</p>
+	{/if}
+
+	<div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+		{@render swatch('Your Color', originalColor)}
+		{@render swatch('Tailwind Match', match.color.hex)}
 	</div>
 
-	<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-		<!-- Original Color -->
-		<div class="space-y-3">
-			<h4 class="font-medium text-gray-700">Your Color</h4>
-			<div class="relative">
-				<div
-					class="h-24 w-full rounded-lg border-2 border-gray-200 shadow-inner"
-					style="background-color: {originalColor}"
-				></div>
-				<button
-					onclick={() => copyToClipboard(originalColor, 'original')}
-					class="absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
-					title="Copy hex code"
-				>
-					{#if copiedField === 'original'}
-						<Check class="h-4 w-4 text-green-600" />
-					{:else}
-						<Copy class="h-4 w-4 text-gray-600" />
-					{/if}
-				</button>
-			</div>
-			<p class="rounded bg-gray-50 px-2 py-1 font-mono text-sm text-gray-600">
-				{originalColor}
-			</p>
-		</div>
-
-		<!-- Matched Color -->
-		<div class="space-y-3">
-			<h4 class="font-medium text-gray-700">Tailwind Match</h4>
-			<div class="relative">
-				<div
-					class="h-24 w-full rounded-lg border-2 border-gray-200 shadow-inner"
-					style="background-color: {match.color.hex}"
-				></div>
-				<button
-					onclick={() => copyToClipboard(match.color.hex, 'match')}
-					class="absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
-					title="Copy hex code"
-				>
-					{#if copiedField === 'match'}
-						<Check class="h-4 w-4 text-green-600" />
-					{:else}
-						<Copy class="h-4 w-4 text-gray-600" />
-					{/if}
-				</button>
-			</div>
-			<p class="rounded bg-gray-50 px-2 py-1 font-mono text-sm text-gray-600">
-				{match.color.hex}
-			</p>
-		</div>
-	</div>
-
-	<!-- Color Information -->
-	<div class="mt-6 space-y-4">
-		<div class="flex items-center justify-between rounded-lg bg-gray-50 p-4">
-			<div>
-				<p class="text-sm text-gray-600">Tailwind Color Name</p>
-				<div class="flex items-center gap-2">
-					<p class="font-semibold text-gray-900">{match.color.name}</p>
-					{#if isExactMatch}
-						<span class="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700">
-							Official
-						</span>
-					{/if}
-				</div>
-			</div>
-			<button
-				onclick={() => copyToClipboard(match.color.name, 'name')}
-				class="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 transition-colors duration-200 hover:bg-gray-50"
-			>
-				{#if copiedField === 'name'}
-					<Check class="h-4 w-4 text-green-600" />
-				{:else}
-					<Copy class="h-4 w-4 text-gray-500" />
-				{/if}
-				<span class="text-sm text-gray-600">Copy</span>
-			</button>
-		</div>
-
-		<div class="flex items-center justify-between rounded-lg bg-gray-50 p-4">
-			<div>
-				<p class="text-sm text-gray-600">CSS Class Name</p>
-				<p class="font-mono text-sm font-semibold text-gray-900">
-					{match.color.className}
-				</p>
-				{#if match.color.minVersion}
-					<p class="mt-1 text-xs text-gray-600">
-						Needs Tailwind CSS {match.color.minVersion} or later
-					</p>
-				{/if}
-			</div>
-			<button
-				onclick={() => copyToClipboard(match.color.className, 'className')}
-				class="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 transition-colors duration-200 hover:bg-gray-50"
-			>
-				{#if copiedField === 'className'}
-					<Check class="h-4 w-4 text-green-600" />
-				{:else}
-					<Copy class="h-4 w-4 text-gray-500" />
-				{/if}
-				<span class="text-sm text-gray-600">Copy</span>
-			</button>
-		</div>
-	</div>
-
-	<div class="mt-4 rounded-lg border border-blue-100 bg-blue-50 p-3">
-		<div class="flex items-center justify-between text-xs text-blue-700">
-			<div>
-				<strong>Color distance:</strong>
-				{match.distance.toFixed(2)} •
-				<strong> Similarity:</strong>
-				{match.similarity.toFixed(1)}%
-				{#if isExactMatch}
-					• Perfect match!{/if}
-			</div>
-			{#if !isExactMatch}
-				<a
-					href="https://tailwindcss.com/docs/background-color#{match.color.name}"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="flex items-center gap-1 transition-colors hover:text-blue-800"
-					title="View in Tailwind docs"
-				>
-					<ExternalLink class="h-3 w-3" />
-					Docs
-				</a>
-			{/if}
-		</div>
+	<div class="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600">
+		<p>Color distance (CIEDE2000): {match.distance.toFixed(2)}. Lower is closer.</p>
+		<a
+			href="https://tailwindcss.com/docs/colors"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="flex items-center gap-1 underline transition-colors hover:text-gray-900"
+		>
+			Tailwind color docs
+			<ExternalLink class="h-3 w-3" aria-hidden="true" />
+		</a>
 	</div>
 </div>

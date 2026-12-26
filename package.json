@@ -3,14 +3,14 @@
 	"version": "1.0.0",
 	"private": false,
 	"type": "module",
-	"description": "A SvelteKit app that finds the closest Tailwind CSS color to any hex code using perceptual color distance (LCH color space), helping maintain design consistency.",
+	"description": "A SvelteKit app that finds the closest Tailwind CSS color to any hex code using the CIEDE2000 color difference formula.",
 	"author": {
 		"name": "Shrey Purohit",
 		"email": "purohitshrey9@gmail.com",
 		"url": "https://github.com/ShreyPurohit"
 	},
 	"license": "MIT",
-	"homepage": "https://tailwind-color-matcher-delta.vercel.app",
+	"homepage": "https://hextotailwind.vercel.app",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/ShreyPurohit/Tailwind-Color-Matcher.git"
@@ -24,7 +24,7 @@
 		"sveltekit",
 		"typescript",
 		"design-system",
-		"lch-color",
+		"ciede2000",
 		"color-distance",
 		"figma",
 		"ui-consistency"
