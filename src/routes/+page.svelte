@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
 	import ColorInput from '$components/ColorInput.svelte';
 	import ColorMatch from '$components/ColorMatch.svelte';
@@ -20,6 +21,8 @@
 	let { data }: { data: PageData } = $props();
 
 	// Step 1: Declare reactive state variables
+	// Only the first value matters: after that, the input drives the URL
+	// svelte-ignore state_referenced_locally
 	let inputValue = $state(data.initialColor || '');
 
 	// Step 2: Derived reactive values
@@ -54,9 +57,13 @@
 	// Update URL when color changes for better SEO and sharing
 	$effect(() => {
 		if (validatedColor && validatedColor !== data.initialColor) {
-			const url = new URL(data.url);
-			url.searchParams.set('color', validatedColor);
-			goto(url.toString(), { replaceState: true, noScroll: true, keepFocus: true });
+			const { searchParams } = new URL(data.url);
+			searchParams.set('color', validatedColor);
+			goto(resolve(`/?${searchParams}`), {
+				replaceState: true,
+				noScroll: true,
+				keepFocus: true
+			});
 		}
 	});
 
@@ -106,11 +113,10 @@
 {/if}
 
 <div
-	class="min-h-screen transition-all duration-500 ease-in-out"
-	class:bg-gradient-to-br={!validatedColor}
-	class:from-blue-50={!validatedColor}
-	class:via-white={!validatedColor}
-	class:to-purple-50={!validatedColor}
+	class={[
+		'min-h-screen transition-all duration-500 ease-in-out',
+		!validatedColor && 'bg-gradient-to-br from-blue-50 via-white to-purple-50'
+	]}
 	style={backgroundStyle()}
 >
 	<!-- Skip to main content for accessibility -->
