@@ -1,8 +1,8 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import appHtml from '../app.html?raw';
-import Seo from '$components/Seo.svelte';
-import { SITE_URL } from '$lib/site';
+import Seo from '#lib/components/Seo.svelte';
+import { SITE_URL } from '#lib/site.ts';
 import { GET as getRobots } from './robots.txt/+server';
 import { GET as getSitemap } from './sitemap.xml/+server';
 

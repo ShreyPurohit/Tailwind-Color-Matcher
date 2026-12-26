@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Palette } from 'lucide-svelte';
-	import type { ColorMatch } from '$types/color';
+	import type { ColorMatch } from '#lib/types/color.ts';
 
 	interface Props {
 		matches: ColorMatch[];

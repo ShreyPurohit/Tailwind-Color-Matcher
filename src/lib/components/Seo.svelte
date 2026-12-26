@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SITE_NAME, SITE_URL } from '$lib/site';
+	import { SITE_NAME, SITE_URL } from '#lib/site.ts';
 
 	interface Props {
 		title: string;

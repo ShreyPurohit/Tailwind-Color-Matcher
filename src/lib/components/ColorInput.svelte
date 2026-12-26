@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { CircleAlert } from 'lucide-svelte';
-	import { extractHexColor } from '$utils/colorValidation';
+	import { extractHexColor } from '#lib/utils/colorValidation.ts';
 
 	// Props (bound from parent)
 	let {

@@ -1,0 +1,2 @@
+# Keep line endings the same on every system, so formatting checks agree
+* text=auto eol=lf

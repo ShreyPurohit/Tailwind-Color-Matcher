@@ -1,4 +1,4 @@
-import { SITE_URL } from '$lib/site';
+import { SITE_URL } from '#lib/site.ts';
 import type { RequestHandler } from './$types';
 
 const PATHS = ['/', '/about/'];

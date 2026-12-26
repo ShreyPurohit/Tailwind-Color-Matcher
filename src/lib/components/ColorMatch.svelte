@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ColorMatchProps } from '$types/color';
+	import type { ColorMatchProps } from '#lib/types/color.ts';
 	import { Check, Copy, ExternalLink, Zap } from 'lucide-svelte';
 
 	let { originalColor, match }: ColorMatchProps = $props();
