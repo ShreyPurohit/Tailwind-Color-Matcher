@@ -70,7 +70,7 @@
 				></div>
 				<button
 					onclick={() => copyToClipboard(originalColor, 'original')}
-					class="bg-opacity-90 hover:bg-opacity-100 absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
+					class="absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
 					title="Copy hex code"
 				>
 					{#if copiedField === 'original'}
@@ -95,7 +95,7 @@
 				></div>
 				<button
 					onclick={() => copyToClipboard(match.color.hex, 'match')}
-					class="bg-opacity-90 hover:bg-opacity-100 absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
+					class="absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
 					title="Copy hex code"
 				>
 					{#if copiedField === 'match'}

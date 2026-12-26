@@ -18,7 +18,7 @@ function toTailwindColor(name: string, value: string): TailwindColor {
 /**
  * Flattens Tailwind's own color palette into a searchable array
  */
-export function flattenTailwindColors(): TailwindColor[] {
+function flattenTailwindColors(): TailwindColor[] {
 	const { black, white } = colors;
 	const flatColors = Object.entries({ black, white }).map(([name, value]) =>
 		toTailwindColor(name, value)
@@ -45,17 +45,6 @@ let cachedColors: TailwindColor[] | null = null;
 export function getTailwindColors(): TailwindColor[] {
 	if (!cachedColors) {
 		cachedColors = flattenTailwindColors();
-		console.log(`Loaded ${cachedColors.length} Tailwind colors`);
 	}
 	return cachedColors;
-}
-
-/**
- * Check if a hex color is an exact match in Tailwind palette
- */
-export function findExactTailwindMatch(hex: string): TailwindColor | null {
-	const colors = getTailwindColors();
-	const normalizedHex = hex.toUpperCase();
-
-	return colors.find((color) => color.hex === normalizedHex) || null;
 }

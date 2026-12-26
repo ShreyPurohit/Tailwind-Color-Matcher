@@ -16,8 +16,7 @@ const config = {
 		alias: {
 			$components: path.resolve('./src/lib/components'),
 			$utils: path.resolve('./src/lib/utils'),
-			$types: path.resolve('./src/lib/types'),
-			$assets: path.resolve('./src/lib/assets')
+			$types: path.resolve('./src/lib/types')
 		}
 	}
 };

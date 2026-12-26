@@ -13,10 +13,4 @@
 	}
 </script>
 
-<svelte:head>
-	<!-- DNS prefetch for external resources -->
-	<link rel="dns-prefetch" href="//fonts.googleapis.com" />
-	<link rel="dns-prefetch" href="//fonts.gstatic.com" />
-</svelte:head>
-
 {@render children?.()}

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
 	import { goto } from '$app/navigation';
 
 	import ColorInput from '$components/ColorInput.svelte';
@@ -9,7 +8,7 @@
 	import MultipleMatches from '$components/MultipleMatches.svelte';
 	import Seo from '$components/Seo.svelte';
 
-	import { BookOpen, GitGraph, Palette, Share2, TriangleAlert } from 'lucide-svelte';
+	import { BookOpen, GitGraph, Palette, Share2 } from 'lucide-svelte';
 
 	import type { ColorMatch as ColorMatchType } from '$types/color';
 	import type { PageData } from './$types';
@@ -22,7 +21,6 @@
 
 	// Step 1: Declare reactive state variables
 	let inputValue = $state(data.initialColor || '');
-	let shareUrl = $state('');
 
 	// Step 2: Derived reactive values
 
@@ -55,7 +53,7 @@
 
 	// Update URL when color changes for better SEO and sharing
 	$effect(() => {
-		if (browser && validatedColor && validatedColor !== data.initialColor) {
+		if (validatedColor && validatedColor !== data.initialColor) {
 			const url = new URL(data.url);
 			url.searchParams.set('color', validatedColor);
 			goto(url.toString(), { replaceState: true, noScroll: true, keepFocus: true });
@@ -70,12 +68,6 @@
 	// Set input value from an example color
 	function handleExampleColor(color: string) {
 		inputValue = color;
-		// Update URL immediately for better UX
-		if (browser) {
-			const url = new URL(data.url);
-			url.searchParams.set('color', color);
-			goto(url.toString(), { replaceState: true, noScroll: true, keepFocus: true });
-		}
 	}
 
 	// Share functionality
@@ -84,7 +76,7 @@
 
 		const url = new URL(data.url);
 		url.searchParams.set('color', validatedColor);
-		shareUrl = url.toString();
+		const shareUrl = url.toString();
 
 		if (navigator.share) {
 			await navigator.share({
@@ -223,31 +215,6 @@
 							onSelectMatch={(match) => handleSelectMatch(match)}
 							{selectedMatch}
 						/>
-					{:else}
-						<!-- No Match Found -->
-						<div
-							class="rounded-xl border border-orange-200 bg-orange-50/90 p-6 backdrop-blur-sm"
-							role="alert"
-						>
-							<div class="mb-3 flex items-center gap-3">
-								<TriangleAlert class="h-6 w-6 text-orange-500" aria-hidden="true" />
-								<h3 class="text-lg font-semibold text-orange-900">No Close Match Found</h3>
-							</div>
-							<p class="mb-4 text-orange-800">
-								The color
-								<code class="rounded bg-orange-100 px-2 py-1 font-mono text-sm">
-									{validatedColor}
-								</code>
-								doesn't have a close match in the Tailwind color palette. Consider using a custom color
-								or choosing a different shade.
-							</p>
-							<div class="rounded-lg bg-orange-100/90 p-4 backdrop-blur-sm">
-								<p class="text-sm text-orange-700">
-									<strong>Tip:</strong> Tailwind CSS supports arbitrary values! You can use <br />
-									<code class="font-mono">bg-[{validatedColor}]</code> for exact color matching.
-								</p>
-							</div>
-						</div>
 					{/if}
 				</section>
 			{/if}
