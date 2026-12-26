@@ -1,3 +1,4 @@
+import colors from 'tailwindcss/colors';
 import { describe, expect, it } from 'vitest';
 import { findMultipleMatches } from './colorMatching';
 import { getTailwindColors } from './tailwindColors';
@@ -12,6 +13,16 @@ describe('findMultipleMatches', () => {
 			expect(best.color.hex, color.name).toBe(color.hex);
 			expect(best.distance, color.name).toBe(0);
 		}
+	});
+
+	it('covers every Tailwind color family', () => {
+		const families = Object.entries(colors).filter(([, shades]) => typeof shades === 'object');
+		const expected = families.flatMap(([family, shades]) =>
+			Object.keys(shades).map((shade) => `${family}-${shade}`)
+		);
+
+		expect(expected).toEqual(expect.arrayContaining(['neutral-500', 'stone-500']));
+		expect(getTailwindColors().map((color) => color.name)).toEqual(['black', 'white', ...expected]);
 	});
 
 	it('returns the requested number of matches, nearest first, without repeats', () => {
@@ -44,7 +55,8 @@ describe('findMultipleMatches', () => {
 		['#FFFFFF', 'white'],
 		['#FF5733', 'orange-600'],
 		['#54A0FF', 'blue-400'],
-		['#4ECDC4', 'teal-400']
+		['#4ECDC4', 'teal-400'],
+		['#737373', 'neutral-500']
 	])('matches %s to %s', (input, expected) => {
 		expect(names(input, 1)).toEqual([expected]);
 	});

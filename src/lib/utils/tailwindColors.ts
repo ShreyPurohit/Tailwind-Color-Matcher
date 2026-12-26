@@ -1,38 +1,28 @@
+import chroma from 'chroma-js';
+import colors from 'tailwindcss/colors';
 import type { TailwindColor } from '../types/color.js';
-import { TAILWIND_COLORS } from './constants.js';
 
-const BASIC_COLORS: Record<string, string> = {
-	black: '#000000',
-	white: '#ffffff'
-};
+// Tailwind defines its palette in OKLCH. Colors outside sRGB are clipped to the nearest hex value.
+function toTailwindColor(name: string, value: string): TailwindColor {
+	return { name, hex: chroma(value).hex().toUpperCase(), className: `bg-${name}` };
+}
 
 /**
- * Flattens the Tailwind color palette into a searchable array
+ * Flattens Tailwind's own color palette into a searchable array
  */
 export function flattenTailwindColors(): TailwindColor[] {
-	const flatColors: TailwindColor[] = [];
+	const { black, white } = colors;
+	const flatColors = Object.entries({ black, white }).map(([name, value]) =>
+		toTailwindColor(name, value)
+	);
 
-	// Add basic colors first
-	Object.entries(BASIC_COLORS).forEach(([colorKey, value]) => {
-		flatColors.push({
-			name: colorKey,
-			hex: value.toUpperCase(),
-			className: `bg-${colorKey}`
-		});
-	});
-
-	// Add colors from the manual palette
-	Object.entries(TAILWIND_COLORS).forEach(([colorKey, shades]) => {
-		Object.entries(shades).forEach(([shadeKey, colorValue]) => {
-			if (typeof colorValue === 'string' && colorValue.startsWith('#')) {
-				flatColors.push({
-					name: `${colorKey}-${shadeKey}`,
-					hex: colorValue.toUpperCase(),
-					className: `bg-${colorKey}-${shadeKey}`
-				});
-			}
-		});
-	});
+	// Families are objects of shades; the remaining entries are keywords such as "inherit"
+	for (const [family, shades] of Object.entries(colors)) {
+		if (typeof shades === 'string') continue;
+		for (const [shade, value] of Object.entries(shades)) {
+			flatColors.push(toTailwindColor(`${family}-${shade}`, value));
+		}
+	}
 
 	return flatColors;
 }
