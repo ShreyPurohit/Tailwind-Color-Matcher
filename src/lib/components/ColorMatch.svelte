@@ -144,6 +144,11 @@
 				<p class="font-mono text-sm font-semibold text-gray-900">
 					{match.color.className}
 				</p>
+				{#if match.color.minVersion}
+					<p class="mt-1 text-xs text-gray-600">
+						Needs Tailwind CSS {match.color.minVersion} or later
+					</p>
+				{/if}
 			</div>
 			<button
 				onclick={() => copyToClipboard(match.color.className, 'className')}
