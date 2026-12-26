@@ -2,21 +2,21 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
-	import ColorInput from '$components/ColorInput.svelte';
-	import ColorMatch from '$components/ColorMatch.svelte';
-	import EmptyState from '$components/main/EmptyState.svelte';
-	import Footer from '$components/main/Footer.svelte';
-	import MultipleMatches from '$components/MultipleMatches.svelte';
-	import Seo from '$components/Seo.svelte';
+	import ColorInput from '#lib/components/ColorInput.svelte';
+	import ColorMatch from '#lib/components/ColorMatch.svelte';
+	import EmptyState from '#lib/components/main/EmptyState.svelte';
+	import Footer from '#lib/components/main/Footer.svelte';
+	import MultipleMatches from '#lib/components/MultipleMatches.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 
 	import { BookOpen, GitGraph, Palette, Share2 } from 'lucide-svelte';
 
-	import type { ColorMatch as ColorMatchType } from '$types/color';
+	import type { ColorMatch as ColorMatchType } from '#lib/types/color.ts';
 	import type { PageData } from './$types';
 
-	import { findMultipleMatches } from '$utils/colorMatching';
-	import { extractHexColor } from '$utils/colorValidation';
-	import { exampleColors } from '$utils/constants';
+	import { findMultipleMatches } from '#lib/utils/colorMatching.ts';
+	import { extractHexColor } from '#lib/utils/colorValidation.ts';
+	import { exampleColors } from '#lib/utils/constants.ts';
 
 	let { data }: { data: PageData } = $props();
 
@@ -60,9 +60,8 @@
 			const { searchParams } = new URL(data.url);
 			searchParams.set('color', validatedColor);
 			goto(resolve(`/?${searchParams}`), {
-				replaceState: true,
-				noScroll: true,
-				keepFocus: true
+				replace: true,
+				reset: false
 			});
 		}
 	});

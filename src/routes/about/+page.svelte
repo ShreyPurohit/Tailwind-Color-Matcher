@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Palette, Zap, Target, Code, Heart, Github, ExternalLink } from 'lucide-svelte';
-	import Seo from '$components/Seo.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 </script>
 
 <Seo
