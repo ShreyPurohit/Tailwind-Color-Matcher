@@ -2,11 +2,7 @@ import type { LayoutLoad } from './$types';
 
 export const load: LayoutLoad = async ({ url }) => {
 	return {
-		title: 'Tailwind Color Matcher - Convert Hex Colors to Tailwind CSS',
-		description:
-			"Find the closest Tailwind CSS color to any hex color code. Perfect for maintaining design consistency with Tailwind's color palette. Free online tool for developers and designers.",
-		url: url.href,
-		canonical: url.href
+		url: url.href
 	};
 };
 

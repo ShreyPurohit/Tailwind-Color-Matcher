@@ -1,18 +1,13 @@
 <script lang="ts">
 	import { Palette, Zap, Target, Code, Heart, Github, ExternalLink } from 'lucide-svelte';
+	import Seo from '$components/Seo.svelte';
 </script>
 
-<svelte:head>
-	<title>About Tailwind Color Matcher - How It Works & Features</title>
-	<meta
-		name="description"
-		content="Learn how Tailwind Color Matcher works, its features, and the technology behind accurate color matching using perceptual color distance algorithms."
-	/>
-	<meta
-		name="keywords"
-		content="tailwind color matcher, color matching algorithm, LCH color space, Delta E, perceptual color distance, web development tools"
-	/>
-</svelte:head>
+<Seo
+	title="About Tailwind Color Matcher - How It Works & Features"
+	description="Learn how Tailwind Color Matcher works, its features, and the technology behind accurate color matching using perceptual color distance algorithms."
+	path="/about/"
+/>
 
 <div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
 	<div class="container mx-auto max-w-4xl px-4 py-8">
@@ -207,7 +202,7 @@
 
 					<div class="flex items-center justify-center gap-4">
 						<a
-							href="https://github.com/ShreyPurohit/color-matcher"
+							href="https://github.com/ShreyPurohit/Tailwind-Color-Matcher"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="flex items-center gap-2 rounded-lg bg-gray-900 px-6 py-3 text-white transition-colors hover:bg-gray-800"
@@ -217,7 +212,7 @@
 						</a>
 
 						<a
-							href="https://github.com/ShreyPurohit/color-matcher/issues"
+							href="https://github.com/ShreyPurohit/Tailwind-Color-Matcher/issues"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="flex items-center gap-2 rounded-lg border border-gray-300 px-6 py-3 text-gray-700 transition-colors hover:bg-gray-50"

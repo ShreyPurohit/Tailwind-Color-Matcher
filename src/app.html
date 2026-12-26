@@ -4,52 +4,8 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-		<!-- Fallback meta (per-page <svelte:head> can override) -->
-		<title>Tailwind Color Matcher</title>
-		<meta
-			name="description"
-			content="Find the closest Tailwind CSS color to any hex color code. Perfect for maintaining design consistency with Tailwind's color palette."
-		/>
-		<meta
-			name="keywords"
-			content="tailwind css, color matcher, hex to tailwind, color converter, design tools, css colors, tailwind colors, color palette, web development, frontend tools"
-		/>
 		<meta name="author" content="Shrey Purohit" />
 		<meta name="robots" content="index, follow" />
-		<meta name="language" content="English" />
-		<meta name="revisit-after" content="7 days" />
-
-		<!-- Canonical (homepage fallback). Per-page canonical should be set in <svelte:head>. -->
-		<link rel="canonical" href="https://tailwind-color-matcher-delta.vercel.app/" />
-
-		<!-- Open Graph -->
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://tailwind-color-matcher-delta.vercel.app/" />
-		<meta property="og:title" content="Tailwind Color Matcher" />
-		<meta
-			property="og:description"
-			content="Find the closest Tailwind CSS color to any hex color code."
-		/>
-		<meta
-			property="og:image"
-			content="https://tailwind-color-matcher-delta.vercel.app/og-image.png"
-		/>
-		<meta property="og:site_name" content="Tailwind Color Matcher" />
-		<meta property="og:locale" content="en_US" />
-
-		<!-- Twitter -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:url" content="https://tailwind-color-matcher-delta.vercel.app/" />
-		<meta name="twitter:title" content="Tailwind Color Matcher" />
-		<meta
-			name="twitter:description"
-			content="Find the closest Tailwind CSS color to any hex color code."
-		/>
-		<meta
-			name="twitter:image"
-			content="https://tailwind-color-matcher-delta.vercel.app/og-image.png"
-		/>
-		<meta name="twitter:creator" content="@ShreyPurohit" />
 
 		<!-- Icons -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -64,7 +20,7 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-		<!-- JSON-LD (homepage fallback) -->
+		<!-- Describes the site as a whole. Per-page tags live in Seo.svelte. -->
 		<script type="application/ld+json">
 			{
 				"@context": "https://schema.org",
@@ -97,27 +53,5 @@
 
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
-
-		<!-- Breadcrumbs (fallback) -->
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "BreadcrumbList",
-				"itemListElement": [
-					{
-						"@type": "ListItem",
-						"position": 1,
-						"name": "Home",
-						"item": "https://tailwind-color-matcher-delta.vercel.app/"
-					},
-					{
-						"@type": "ListItem",
-						"position": 2,
-						"name": "Color Matcher",
-						"item": "https://tailwind-color-matcher-delta.vercel.app/"
-					}
-				]
-			}
-		</script>
 	</body>
 </html>
