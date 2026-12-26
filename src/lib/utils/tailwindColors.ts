@@ -2,6 +2,14 @@ import chroma from 'chroma-js';
 import colors from 'tailwindcss/colors';
 import type { TailwindColor } from '../types/color.js';
 
+// Families added to the default palette after Tailwind CSS v4.0
+const MIN_VERSIONS: Record<string, string> = {
+	mauve: '4.2',
+	olive: '4.2',
+	mist: '4.2',
+	taupe: '4.2'
+};
+
 // Tailwind defines its palette in OKLCH. Colors outside sRGB are clipped to the nearest hex value.
 function toTailwindColor(name: string, value: string): TailwindColor {
 	return { name, hex: chroma(value).hex().toUpperCase(), className: `bg-${name}` };
@@ -20,7 +28,10 @@ export function flattenTailwindColors(): TailwindColor[] {
 	for (const [family, shades] of Object.entries(colors)) {
 		if (typeof shades === 'string') continue;
 		for (const [shade, value] of Object.entries(shades)) {
-			flatColors.push(toTailwindColor(`${family}-${shade}`, value));
+			flatColors.push({
+				...toTailwindColor(`${family}-${shade}`, value),
+				minVersion: MIN_VERSIONS[family]
+			});
 		}
 	}
 

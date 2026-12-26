@@ -25,6 +25,18 @@ describe('findMultipleMatches', () => {
 		expect(getTailwindColors().map((color) => color.name)).toEqual(['black', 'white', ...expected]);
 	});
 
+	it('lists the older family first when colors are identical', () => {
+		expect(names('#FAFAFA', 3)).toEqual(['zinc-50', 'neutral-50', 'mauve-50']);
+	});
+
+	it('flags only the families added in Tailwind CSS v4.2', () => {
+		const flagged = getTailwindColors().filter((color) => color.minVersion);
+		const families = new Set(flagged.map((color) => color.name.split('-')[0]));
+
+		expect([...families].sort()).toEqual(['mauve', 'mist', 'olive', 'taupe']);
+		expect(flagged.every((color) => color.minVersion === '4.2')).toBe(true);
+	});
+
 	it('returns the requested number of matches, nearest first, without repeats', () => {
 		const matches = findMultipleMatches('#FF5733', 8);
 		const distances = matches.map((match) => match.distance);
