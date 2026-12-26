@@ -26,8 +26,8 @@ This tool simplifies that process by:
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/yourusername/tailwind-color-matcher.git
-cd tailwind-color-matcher
+git clone https://github.com/ShreyPurohit/Tailwind-Color-Matcher.git
+cd Tailwind-Color-Matcher
 npm install
 ```
 
@@ -38,8 +38,8 @@ To run the application locally:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/yourusername/tailwind-color-matcher.git
-   cd tailwind-color-matcher
+   git clone https://github.com/ShreyPurohit/Tailwind-Color-Matcher.git
+   cd Tailwind-Color-Matcher
    ```
 
 2. Install the dependencies:
