@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { CircleAlert } from 'lucide-svelte';
 	import { extractHexColor } from '$utils/colorValidation';
-	import { cn } from '$utils/constants';
 
 	// Props (bound from parent)
 	let {
@@ -43,11 +42,11 @@
 			id="color-input"
 			type="text"
 			bind:value
-			class={cn(
+			class={[
 				'w-full rounded-lg border px-4 py-3 pr-14 font-mono text-lg placeholder-gray-400 transition-colors duration-200 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none',
 				isValidInput && value && 'border-green-400 text-green-900',
 				inputError && value && 'border-red-300 bg-red-50 text-red-900'
-			)}
+			]}
 			onpaste={handlePaste}
 			placeholder="#FFFFFF or FFFFFF"
 			inputmode="text"
