@@ -31,6 +31,14 @@ describe('server-rendered page', () => {
 		expect(head).toContain('neutral-500');
 	});
 
+	it('lists the best match among the options, so it can be selected again', () => {
+		const { body } = renderPage('#737373');
+		const options = body.slice(body.indexOf('Closest Matches'));
+
+		expect(options).toContain('neutral-500');
+		expect(options).toContain('stone-500');
+	});
+
 	it('shows the empty state without a color', () => {
 		const { body } = renderPage('');
 

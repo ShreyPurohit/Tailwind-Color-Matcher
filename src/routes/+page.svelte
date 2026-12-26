@@ -57,7 +57,7 @@
 		if (browser && validatedColor && validatedColor !== data.initialColor) {
 			const url = new URL(data.url);
 			url.searchParams.set('color', validatedColor);
-			goto(url.toString(), { replaceState: true, noScroll: true });
+			goto(url.toString(), { replaceState: true, noScroll: true, keepFocus: true });
 		}
 	});
 
@@ -73,7 +73,7 @@
 		if (browser) {
 			const url = new URL(data.url);
 			url.searchParams.set('color', color);
-			goto(url.toString(), { replaceState: true, noScroll: true });
+			goto(url.toString(), { replaceState: true, noScroll: true, keepFocus: true });
 		}
 	}
 

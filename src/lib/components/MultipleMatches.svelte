@@ -19,14 +19,14 @@
 	<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
 		<div class="mb-4 flex items-center gap-3">
 			<Palette class="h-5 w-5 text-purple-500" />
-			<h3 class="text-lg font-semibold text-gray-900">Alternative Matches</h3>
+			<h3 class="text-lg font-semibold text-gray-900">Closest Matches</h3>
 			<span class="text-sm text-gray-500">
-				({matches.length - 1} more options)
+				({matches.length} options)
 			</span>
 		</div>
 
 		<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-			{#each matches.slice(1) as match (match.color.name)}
+			{#each matches as match, index (match.color.name)}
 				<button
 					onclick={() => onSelectMatch(match)}
 					class={cn(
@@ -44,7 +44,7 @@
 						{match.color.name}
 					</p>
 					<p class="text-xs text-gray-500">
-						{match.similarity.toFixed(0)}% match
+						{match.similarity.toFixed(0)}% match{index === 0 ? ' · Best' : ''}
 					</p>
 				</button>
 			{/each}
