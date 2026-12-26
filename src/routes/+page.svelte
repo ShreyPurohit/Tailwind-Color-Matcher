@@ -41,9 +41,7 @@
 
 	// inputError message
 	const inputError = $derived(
-		inputValue.trim() && !isValidInput
-			? 'Please enter a valid hex color (e.g., #FF5733 or FF5733)'
-			: undefined
+		inputValue.trim() && !isValidInput ? 'Enter a six-digit hex color, such as #FF5733' : undefined
 	);
 
 	// Dynamic background style based on validated color
@@ -76,7 +74,8 @@
 		inputValue = color;
 	}
 
-	// Share functionality
+	let shareStatus = $state('');
+
 	async function shareColor() {
 		if (!validatedColor) return;
 
@@ -84,14 +83,22 @@
 		url.searchParams.set('color', validatedColor);
 		const shareUrl = url.toString();
 
-		if (navigator.share) {
-			await navigator.share({
-				title: `Tailwind Color Match for ${validatedColor}`,
-				text: `Check out this Tailwind CSS color match for ${validatedColor}`,
-				url: shareUrl
-			});
-		} else {
-			await navigator.clipboard.writeText(shareUrl);
+		shareStatus = '';
+		try {
+			if (navigator.share) {
+				await navigator.share({
+					title: `Tailwind Color Match for ${validatedColor}`,
+					text: `Check out this Tailwind CSS color match for ${validatedColor}`,
+					url: shareUrl
+				});
+			} else {
+				await navigator.clipboard.writeText(shareUrl);
+				shareStatus = 'Link copied';
+			}
+		} catch (error) {
+			// Closing the share menu is not a failure
+			if (error instanceof DOMException && error.name === 'AbortError') return;
+			shareStatus = 'Sharing failed. Copy the address from your browser instead.';
 		}
 	}
 </script>
@@ -113,11 +120,18 @@
 
 <div
 	class={[
-		'min-h-screen transition-all duration-500 ease-in-out',
+		'min-h-screen',
 		!validatedColor && 'bg-gradient-to-br from-blue-50 via-white to-purple-50'
 	]}
 	style={backgroundStyle()}
 >
+	<!-- Announces new results while focus stays in the input -->
+	<p role="status" class="sr-only">
+		{#if validatedColor && matches[0]}
+			Closest match for {validatedColor}: {matches[0].color.name}
+		{/if}
+	</p>
+
 	<!-- Skip to main content for accessibility -->
 	<a
 		href="#main-content"
@@ -137,9 +151,9 @@
 				</div>
 				<h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">Tailwind Color Matcher</h1>
 			</div>
-			<p class="mx-auto mb-6 max-w-2xl text-base text-gray-600 sm:text-lg">
-				Find the closest <strong>Tailwind CSS color</strong> to any hex color code. Perfect for maintaining
-				design consistency with Tailwind's comprehensive color palette.
+			<p class="mx-auto mb-6 max-w-2xl text-base text-balance text-gray-600 sm:text-lg">
+				Find the closest <strong>Tailwind CSS color</strong> to any hex color, then copy the class you
+				need.
 			</p>
 
 			<!-- Action buttons for better engagement -->
@@ -148,34 +162,36 @@
 					href="https://github.com/ShreyPurohit/Tailwind-Color-Matcher"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="flex items-center gap-2 rounded px-3 py-1.5 text-gray-600 transition-colors hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+					class="flex items-center gap-2 rounded px-3 py-1.5 text-gray-600 transition-colors hover:text-gray-900"
 				>
 					<GitGraph class="h-4 w-4" aria-hidden="true" />
 					View on GitHub
 				</a>
 				<a
-					href="https://tailwindcss.com/docs/background-color"
+					href="https://tailwindcss.com/docs/colors"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="flex items-center gap-2 rounded px-3 py-1.5 text-gray-600 transition-colors hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+					class="flex items-center gap-2 rounded px-3 py-1.5 text-gray-600 transition-colors hover:text-gray-900"
 				>
 					<BookOpen class="h-4 w-4" aria-hidden="true" />
 					Tailwind Docs
 				</a>
 				{#if validatedColor}
 					<button
+						type="button"
 						onclick={shareColor}
-						class="flex items-center gap-2 rounded px-3 py-1.5 text-gray-600 transition-colors hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+						class="flex items-center gap-2 rounded px-3 py-1.5 text-gray-600 transition-colors hover:text-gray-900"
 					>
 						<Share2 class="h-4 w-4" aria-hidden="true" />
 						Share Color
 					</button>
 				{/if}
 			</div>
+			<p role="status" class="mt-2 text-sm text-gray-700">{shareStatus}</p>
 		</header>
 
 		<!-- Main content with semantic HTML -->
-		<main id="main-content">
+		<main id="main-content" tabindex="-1" class="outline-none">
 			<!-- Input Section -->
 			<section
 				class="mb-6 rounded-xl border border-gray-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm"
@@ -186,13 +202,13 @@
 
 				<!-- Example Colors -->
 				<div class="mt-6">
-					<h3 class="mb-3 text-sm font-medium text-gray-700">Popular Color Examples:</h3>
+					<h3 class="mb-3 text-sm font-medium text-gray-700">Example Colors</h3>
 					<div class="flex flex-wrap gap-2" role="group" aria-label="Example colors">
 						{#each exampleColors as color (color)}
 							<button
+								type="button"
 								onclick={() => handleExampleColor(color)}
 								class="group flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50/90 px-3 py-2 backdrop-blur-sm transition-colors duration-200 hover:bg-gray-100/90"
-								title={`Try ${color} - Click to test this color`}
 								aria-label={`Try example color ${color}`}
 							>
 								<div

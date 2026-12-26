@@ -1,97 +1,69 @@
 # Tailwind Color Matcher
 
-A modern web app built with SvelteKit and TypeScript that helps designers and developers find the closest Tailwind CSS color to any hex color code.
-Perfect for ensuring design consistency and exploring Tailwind's color palette.
+Find the closest Tailwind CSS color to any hex color, then copy the class you need.
 
-## 🚀 Why This Project?
+**[Open the app](https://tailwind-color-matcher-delta.vercel.app/)**
 
-Tailwind CSS provides a comprehensive color palette, but when working with custom colors, it can be challenging to find the closest match.
-This tool simplifies that process by:
+For example, `#54A0FF` is closest to `blue-400`, so you can copy `bg-blue-400`, `text-blue-400` or `border-blue-400`.
 
-- Extracting hex color codes from user input or pasted content.
-- Validating the color format (e.g., `#FF5733` or `FF5733`).
-- Displaying the closest matching Tailwind color.
-- Offering a list of multiple close matches for exploration.
+## Features
 
-## 🛠️ Features
+- Compares your color with the full default palette of Tailwind CSS v4
+- Shows the eight closest colors, best match first
+- Copies background, text and border classes, color names and hex values with one click
+- Marks colors that need a newer version than Tailwind CSS v4.0
+- Keeps the color in the address, so you can share a link to a result
 
-- **Hex Color Validation**: Ensures the entered color code is valid.
-- **Tailwind Color Matching**: Finds the closest Tailwind CSS color.
-- **Multiple Matches**: Displays a list of top matches for selection.
-- **Clipboard Support**: Paste color codes directly into the input field.
-- **Example Colors**: Try predefined color examples with a single click.
+Colors are entered as six-digit hex values, with or without the `#`.
 
-## 📦 Installation
+## How matching works
 
-Clone the repository and install dependencies:
+Colors are compared with [CIEDE2000](https://en.wikipedia.org/wiki/Color_difference#CIEDE2000), a formula designed to follow how people see color differences. The calculation comes from [chroma.js](https://gka.github.io/chroma.js/).
+
+- **Distance** is the CIEDE2000 result. 0 means identical, and lower is closer.
+- **Similarity** is 100 minus the distance, shown as a percentage.
+
+The palette is read from the installed `tailwindcss` package. Tailwind defines its colors in OKLCH, and some fall outside what a hex value can describe. Those are clipped to the nearest hex color before they are compared.
+
+## Run it locally
+
+You need Node.js 24 and [pnpm](https://pnpm.io/).
 
 ```bash
 git clone https://github.com/ShreyPurohit/Tailwind-Color-Matcher.git
 cd Tailwind-Color-Matcher
-npm install
+pnpm install
+pnpm dev
 ```
 
-## ⚙️ Usage
+Then open <http://localhost:5173>.
 
-To run the application locally:
+| Command        | What it does                     |
+| -------------- | -------------------------------- |
+| `pnpm dev`     | Starts the development server    |
+| `pnpm build`   | Builds for production            |
+| `pnpm preview` | Serves the production build      |
+| `pnpm test`    | Runs the tests                   |
+| `pnpm check`   | Checks types                     |
+| `pnpm lint`    | Checks formatting and lint rules |
+| `pnpm format`  | Formats all files                |
 
-1. Clone the repository:
+## Where things are
 
-   ```bash
-   git clone https://github.com/ShreyPurohit/Tailwind-Color-Matcher.git
-   cd Tailwind-Color-Matcher
-   ```
+| Path                              | Contents                                     |
+| --------------------------------- | -------------------------------------------- |
+| `src/routes/+page.svelte`         | The matcher page                             |
+| `src/routes/about/+page.svelte`   | The about page                               |
+| `src/lib/components/`             | Input, result card, other matches, page tags |
+| `src/lib/utils/colorMatching.ts`  | Distance calculation and ranking             |
+| `src/lib/utils/tailwindColors.ts` | The Tailwind palette                         |
 
-2. Install the dependencies:
+The app is built with SvelteKit, TypeScript and Tailwind CSS, and runs on Vercel.
 
-   ```bash
-   npm install
-   ```
+## Contributing
 
-3. Start the development server:
+Bug reports and pull requests are welcome. Before opening a pull request, please run `pnpm test`, `pnpm check` and `pnpm lint`.
 
-   ```bash
-   npm run dev
-   ```
+## License
 
-4. Open your browser and navigate to `http://localhost:3000` to start using the app.
-
-## 🧪 How It Works
-
-The app leverages SvelteKit's reactive features to:
-
-1. **Input Binding**: The `ColorInput` component binds the input field to a `value` state, allowing two-way data binding.
-
-2. **Color Validation**: The `extractHexColor` utility function validates the entered color code (e.g., `\#FF5733` or `FF5733`).
-
-3. **Tailwind Color Matching**: The `findMultipleMatches` function finds the closest Tailwind CSS color based on the validated input.
-
-4. **Dynamic Updates**: Reactive statements (`\$: ...`) automatically update the UI when the input changes, ensuring a seamless user experience.
-
-## 🧑‍💻 Contributing
-
-We welcome contributions to enhance this project. To get started:
-
-1. Fork the repository.
-
-2. Create a new branch:
-
-   ```bash
-   git checkout -b feature-name
-   ```
-
-3. Make your changes and commit them.
-
-4. Push to your forked repository:
-
-   ```bash
-   git push origin feature-name
-   ```
-
-5. Open a pull request with a clear description of your changes.
-
-Please ensure your code adheres to the project's coding standards and includes appropriate tests.
-
-## 📄 License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+[MIT](LICENSE)

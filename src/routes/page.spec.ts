@@ -25,7 +25,8 @@ describe('server-rendered page', () => {
 		const { body, head } = renderPage('#737373');
 
 		expect(body).toContain('bg-neutral-500');
-		expect(body).not.toContain('No Close Match Found');
+		expect(body).toContain('text-neutral-500');
+		expect(body).toContain('border-neutral-500');
 		expect(head).toContain('neutral-500');
 	});
 
@@ -35,6 +36,33 @@ describe('server-rendered page', () => {
 
 		expect(options).toContain('neutral-500');
 		expect(options).toContain('stone-500');
+	});
+
+	it('tells screen readers which option is selected', () => {
+		const { body } = renderPage('#737373');
+		const options = body.slice(body.indexOf('Closest Matches'));
+
+		expect(options.match(/aria-pressed="true"/g)).toHaveLength(1);
+		expect(options.match(/aria-pressed="false"/g)).toHaveLength(7);
+	});
+
+	it('gives every button in the results a name', () => {
+		const { body } = renderPage('#737373');
+		const buttons = [...body.matchAll(/<button([^>]*)>(.*?)<\/button>/gs)];
+		const unnamed = buttons.filter(
+			([, attributes, content]) =>
+				!attributes.includes('aria-label') && !content.replace(/<[^>]*>/g, '').trim()
+		);
+
+		expect(buttons.length).toBeGreaterThan(0);
+		expect(unnamed).toEqual([]);
+	});
+
+	it('connects an error to the input', () => {
+		const { body } = renderPage('#12');
+
+		expect(body).toContain('aria-invalid="true"');
+		expect(body).toMatch(/id="color-input-error"[^>]*>.*Enter a six-digit hex color/s);
 	});
 
 	it('shows the empty state without a color', () => {
