@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { Palette } from 'lucide-svelte';
 	import type { ColorMatch } from '$types/color';
-	import { cn } from '$utils/constants';
 
 	interface Props {
 		matches: ColorMatch[];
@@ -29,12 +28,12 @@
 			{#each matches as match, index (match.color.name)}
 				<button
 					onclick={() => onSelectMatch(match)}
-					class={cn(
+					class={[
 						'group rounded-lg border-2 p-3 transition-all duration-200 hover:shadow-md',
 						selectedMatch?.color.name === match.color.name
 							? 'border-blue-500 bg-blue-50'
 							: 'border-gray-200 bg-white hover:border-gray-300'
-					)}
+					]}
 				>
 					<div
 						class="mb-2 h-12 w-full rounded-md border border-gray-200"

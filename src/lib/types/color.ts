@@ -12,18 +12,6 @@ export interface ColorMatch {
 	similarity: number;
 }
 
-export interface MultipleMatchesProps {
-	matches: ColorMatch[];
-	onSelectMatch: (match: ColorMatch) => void;
-	selectedMatch?: ColorMatch;
-}
-
-export interface ColorInputProps {
-	value: string;
-	isValidInput: boolean;
-	inputError?: string;
-}
-
 export interface ColorMatchProps {
 	originalColor: string;
 	match: ColorMatch;

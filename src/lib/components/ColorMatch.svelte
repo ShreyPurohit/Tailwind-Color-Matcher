@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { ColorMatchProps } from '$types/color';
-	import { cn } from '$utils/constants';
 	import { Check, Copy, ExternalLink, Zap } from 'lucide-svelte';
 
 	let { originalColor, match }: ColorMatchProps = $props();
@@ -37,15 +36,15 @@
 
 <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
 	<div class="mb-6 flex flex-wrap items-center gap-3">
-		<Zap class={cn('h-5 w-5', isExactMatch ? 'text-green-500' : 'text-blue-500')} />
+		<Zap class="h-5 w-5 {isExactMatch ? 'text-green-500' : 'text-blue-500'}" />
 		<h3 class="text-lg font-semibold text-gray-900">
 			{isExactMatch ? 'Perfect Color Match Found' : 'Color Match Found'}
 		</h3>
 		<div
-			class={cn(
+			class={[
 				'rounded-full border px-3 py-1 text-xs font-medium',
 				getSimilarityColor(match.similarity)
-			)}
+			]}
 		>
 			{getSimilarityLabel(match.similarity)} ({match.similarity.toFixed(1)}%)
 		</div>
@@ -70,7 +69,7 @@
 				></div>
 				<button
 					onclick={() => copyToClipboard(originalColor, 'original')}
-					class="bg-opacity-90 hover:bg-opacity-100 absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
+					class="absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
 					title="Copy hex code"
 				>
 					{#if copiedField === 'original'}
@@ -95,7 +94,7 @@
 				></div>
 				<button
 					onclick={() => copyToClipboard(match.color.hex, 'match')}
-					class="bg-opacity-90 hover:bg-opacity-100 absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
+					class="absolute top-2 right-2 rounded-lg bg-white p-2 shadow-sm transition-all duration-200 hover:scale-105"
 					title="Copy hex code"
 				>
 					{#if copiedField === 'match'}
