@@ -10,13 +10,13 @@
 		"url": "https://github.com/ShreyPurohit"
 	},
 	"license": "MIT",
-	"homepage": "https://color-matcher.vercel.app",
+	"homepage": "https://tailwind-color-matcher-delta.vercel.app",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ShreyPurohit/color-matcher.git"
+		"url": "git+https://github.com/ShreyPurohit/Tailwind-Color-Matcher.git"
 	},
 	"bugs": {
-		"url": "https://github.com/ShreyPurohit/color-matcher/issues"
+		"url": "https://github.com/ShreyPurohit/Tailwind-Color-Matcher/issues"
 	},
 	"keywords": [
 		"tailwindcss",

@@ -1,13 +1,12 @@
+import { SITE_URL } from '$lib/site';
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = async ({ url }) => {
-	const baseUrl = url.origin;
-
+export const GET: RequestHandler = async () => {
 	const robots = `User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${SITE_URL}/sitemap.xml
 
 # Crawl-delay for respectful crawling
 Crawl-delay: 1

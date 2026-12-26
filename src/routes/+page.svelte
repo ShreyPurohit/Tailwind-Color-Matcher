@@ -7,6 +7,7 @@
 	import EmptyState from '$components/main/EmptyState.svelte';
 	import Footer from '$components/main/Footer.svelte';
 	import MultipleMatches from '$components/MultipleMatches.svelte';
+	import Seo from '$components/Seo.svelte';
 
 	import { BookOpen, GitGraph, Palette, Share2, TriangleAlert } from 'lucide-svelte';
 
@@ -97,46 +98,20 @@
 	}
 </script>
 
-<svelte:head>
-	{#if validatedColor && selectedMatch}
-		<title>
-			Tailwind Color Matcher | {validatedColor} → {selectedMatch.color.name}
-		</title>
-		<meta
-			name="description"
-			content={`Convert ${validatedColor} to Tailwind CSS color ${selectedMatch.color.name} (${selectedMatch.color.hex}). ${selectedMatch.similarity.toFixed(1)}% similarity match with class name ${selectedMatch.color.className}.`}
-		/>
-
-		<!-- Open Graph -->
-		<meta property="og:type" content="website" />
-		<meta
-			property="og:title"
-			content={`Tailwind Color Matcher | ${validatedColor} → ${selectedMatch.color.name}`}
-		/>
-		<meta
-			property="og:description"
-			content={`Convert ${validatedColor} to Tailwind CSS color ${selectedMatch.color.name}. ${selectedMatch.similarity.toFixed(1)}% match.`}
-		/>
-		<meta property="og:url" content={data.url} />
-
-		<!-- Twitter -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta
-			name="twitter:title"
-			content={`Tailwind Color Matcher | ${validatedColor} → ${selectedMatch.color.name}`}
-		/>
-		<meta
-			name="twitter:description"
-			content={`Convert ${validatedColor} to Tailwind CSS color ${selectedMatch.color.name}.`}
-		/>
-	{:else}
-		<title>Tailwind Color Matcher | Convert HEX to Tailwind CSS Colors</title>
-		<meta
-			name="description"
-			content="Easily convert HEX colors to Tailwind CSS colors with similarity percentages and class names."
-		/>
-	{/if}
-</svelte:head>
+{#if validatedColor && selectedMatch}
+	<Seo
+		title={`Tailwind Color Matcher | ${validatedColor} → ${selectedMatch.color.name}`}
+		description={`Convert ${validatedColor} to Tailwind CSS color ${selectedMatch.color.name} (${selectedMatch.color.hex}). ${selectedMatch.similarity.toFixed(1)}% similarity match with class name ${selectedMatch.color.className}.`}
+		path="/"
+		sharePath={`/?color=${encodeURIComponent(validatedColor)}`}
+	/>
+{:else}
+	<Seo
+		title="Tailwind Color Matcher | Convert HEX to Tailwind CSS Colors"
+		description="Find the closest Tailwind CSS color to any hex color code. Free online tool with similarity percentages and class names, for developers and designers."
+		path="/"
+	/>
+{/if}
 
 <div
 	class="min-h-screen transition-all duration-500 ease-in-out"

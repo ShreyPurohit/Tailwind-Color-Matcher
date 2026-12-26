@@ -17,9 +17,7 @@ vi.mock(
 
 const renderPage = (initialColor: string) => {
 	const url = `https://example.com/?color=${encodeURIComponent(initialColor)}`;
-	const data = { title: '', description: '', canonical: '', url, initialColor };
-	// The page only reads `url` and `initialColor`
-	return render(Page, { props: { data: data as never } });
+	return render(Page, { props: { data: { url, initialColor } } });
 };
 
 describe('server-rendered page', () => {
