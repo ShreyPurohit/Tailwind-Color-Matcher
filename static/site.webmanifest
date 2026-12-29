@@ -1,7 +1,7 @@
 {
   "name": "Tailwind Color Matcher",
   "short_name": "ColorMatcher",
-  "description": "Find the closest Tailwind CSS color to any hex code.",
+  "description": "Find the closest Tailwind CSS color to any hex, RGB, HSL or OKLCH color.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
