@@ -20,9 +20,9 @@
 				>
 					<Palette class="h-6 w-6 text-white sm:h-8 sm:w-8" aria-hidden="true" />
 				</div>
-				<h1 class="text-xl font-bold text-gray-900 sm:text-4xl">About Tailwind Color Matcher</h1>
+				<h1 class="type-title">About Tailwind Color Matcher</h1>
 			</div>
-			<p class="mx-auto max-w-2xl text-base text-balance text-gray-600 sm:text-xl">
+			<p class="mx-auto max-w-2xl text-sm text-balance text-gray-600 sm:text-base">
 				How the closest Tailwind CSS color is found
 			</p>
 			<a
@@ -38,18 +38,18 @@
 			<section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
 				<div class="mb-4 flex items-center gap-3 sm:mb-6">
 					<Zap class="h-6 w-6 text-blue-500" aria-hidden="true" />
-					<h2 class="text-xl font-bold text-gray-900 sm:text-2xl">How It Works</h2>
+					<h2 class="type-section">How It Works</h2>
 				</div>
 
 				<div class="grid gap-8 md:grid-cols-2">
 					<div>
-						<h3 class="mb-3 text-lg font-semibold text-gray-900">Comparing Colors</h3>
+						<h3 class="mb-3 type-subsection">Comparing Colors</h3>
 						<p class="mb-4 text-gray-600">
 							Colors are compared with <strong>CIEDE2000</strong>, a formula designed to follow how
 							people see color differences. Comparing raw RGB values can rank colors as close when
 							they look quite different.
 						</p>
-						<ul class="space-y-2 text-sm text-gray-600">
+						<ul class="space-y-2 text-gray-600">
 							<li><strong>Distance:</strong> 0 means identical, and lower is closer</li>
 							<li><strong>Similarity:</strong> 100 minus the distance, shown as a percentage</li>
 							<li><strong>Palette:</strong> the default colors of Tailwind CSS v4</li>
@@ -57,8 +57,8 @@
 					</div>
 
 					<div>
-						<h3 class="mb-3 text-lg font-semibold text-gray-900">Matching Process</h3>
-						<ol class="space-y-3 text-sm text-gray-600">
+						<h3 class="mb-3 type-subsection">Matching Process</h3>
+						<ol class="space-y-3 text-gray-600">
 							<li class="flex items-start gap-2">
 								<span
 									class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-600"
@@ -96,7 +96,7 @@
 			<section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
 				<div class="mb-4 flex items-center gap-3 sm:mb-6">
 					<Target class="h-6 w-6 text-green-500" aria-hidden="true" />
-					<h2 class="text-xl font-bold text-gray-900 sm:text-2xl">Key Features</h2>
+					<h2 class="type-section">Key Features</h2>
 				</div>
 
 				<div class="grid gap-2 sm:gap-6 md:grid-cols-3">
@@ -106,7 +106,7 @@
 						>
 							<Palette class="h-6 w-6 text-blue-600" aria-hidden="true" />
 						</div>
-						<h3 class="mb-2 font-semibold text-gray-900">Matches That Look Right</h3>
+						<h3 class="mb-2 type-subsection">Matches That Look Right</h3>
 						<p class="text-sm text-gray-600">
 							Ranked by how different the colors look, not by how different their codes are
 						</p>
@@ -118,7 +118,7 @@
 						>
 							<Zap class="h-6 w-6 text-green-600" aria-hidden="true" />
 						</div>
-						<h3 class="mb-2 font-semibold text-gray-900">Instant Results</h3>
+						<h3 class="mb-2 type-subsection">Instant Results</h3>
 						<p class="text-sm text-gray-600">
 							Matches update as you type, with other close colors to choose from
 						</p>
@@ -130,7 +130,7 @@
 						>
 							<Code class="h-6 w-6 text-purple-600" aria-hidden="true" />
 						</div>
-						<h3 class="mb-2 font-semibold text-gray-900">Developer Friendly</h3>
+						<h3 class="mb-2 type-subsection">Developer Friendly</h3>
 						<p class="text-sm text-gray-600">
 							Copy background, text and border classes, or share a link to a color
 						</p>
@@ -142,12 +142,12 @@
 			<section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
 				<div class="mb-4 flex items-center gap-3 sm:mb-6">
 					<Code class="h-6 w-6 text-purple-500" aria-hidden="true" />
-					<h2 class="text-xl font-bold text-gray-900 sm:text-2xl">Technology Stack</h2>
+					<h2 class="type-section">Technology Stack</h2>
 				</div>
 
 				<div class="grid gap-8 md:grid-cols-2">
 					<div>
-						<h3 class="mb-4 text-lg font-semibold text-gray-900">Frontend</h3>
+						<h3 class="mb-4 type-subsection">Frontend</h3>
 						<ul class="space-y-2 text-gray-600">
 							<li class="flex items-start gap-2">
 								<span class="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-orange-500"></span>
@@ -169,7 +169,7 @@
 					</div>
 
 					<div>
-						<h3 class="mb-4 text-lg font-semibold text-gray-900">Libraries & Tools</h3>
+						<h3 class="mb-4 type-subsection">Libraries & Tools</h3>
 						<ul class="space-y-2 text-gray-600">
 							<li class="flex items-start gap-2">
 								<span class="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-red-500"></span>
@@ -196,7 +196,7 @@
 			<section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
 				<div class="mb-4 flex items-center gap-3 sm:mb-6">
 					<Heart class="h-6 w-6 text-red-500" aria-hidden="true" />
-					<h2 class="text-xl font-bold text-gray-900 sm:text-2xl">Open Source</h2>
+					<h2 class="type-section">Open Source</h2>
 				</div>
 
 				<div class="text-center">
@@ -232,7 +232,7 @@
 			<!-- Creator -->
 			<section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
 				<div class="text-center">
-					<h2 class="mb-4 text-xl font-bold text-gray-900 sm:text-2xl">Created by Shrey Purohit</h2>
+					<h2 class="mb-4 type-section">Created by Shrey Purohit</h2>
 					<p class="mx-auto mb-6 max-w-2xl text-gray-600">
 						A passionate web developer focused on creating useful tools for the developer community.
 						Interested in color science, web performance, and user experience.

@@ -54,7 +54,7 @@
 
 {#snippet swatch(title: string, hex: string)}
 	<div class="min-w-0 space-y-2 sm:space-y-3">
-		<h4 class="text-sm font-medium text-gray-700 sm:text-base">{title}</h4>
+		<h3 class="type-label">{title}</h3>
 		<div
 			class="h-20 w-full rounded-lg border-2 border-gray-200 shadow-inner sm:h-24"
 			style="background-color: {hex}"
@@ -73,10 +73,12 @@
 {/snippet}
 
 <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
-	<p class="text-sm text-gray-600">Tailwind color</p>
-	<div class="mt-1 mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+	<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
 		<div class="flex items-center gap-1">
-			<h3 class="text-2xl font-bold text-gray-900" translate="no">{match.color.name}</h3>
+			<h2 id="matched-color" class="type-answer" translate="no">
+				<span class="sr-only">Tailwind color:</span>
+				{match.color.name}
+			</h2>
 			<button
 				type="button"
 				onclick={() => copyToClipboard(match.color.name)}
@@ -96,13 +98,13 @@
 		</span>
 	</div>
 
-	<div class="grid gap-2 sm:grid-cols-3" role="group" aria-label="Copy a class name">
+	<div class="grid gap-2 md:grid-cols-3" role="group" aria-label="Copy a class name">
 		{#each classNames as className (className)}
 			<button
 				type="button"
 				onclick={() => copyToClipboard(className)}
 				aria-label="Copy {className}"
-				class="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-gray-300 bg-white px-3 py-3 font-mono text-sm font-semibold text-gray-900 transition-colors hover:border-gray-400 hover:bg-gray-50"
+				class="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-gray-300 bg-white px-3 py-3 font-mono text-base font-semibold text-gray-900 transition-colors hover:border-gray-400 hover:bg-gray-50 md:text-sm lg:text-base"
 				translate="no"
 			>
 				<span class="truncate">{className}</span>

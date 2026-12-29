@@ -1,5 +1,36 @@
 @import 'tailwindcss';
 
+/*
+ * Text hierarchy, most important first. Use these for headings and labels instead of
+ * choosing sizes one by one. Everything else is body text: text-base for reading,
+ * text-sm inside the tool, text-xs only for badges and small counts.
+ */
+
+/* The matched color. Nothing else on the page should be this large. */
+@utility type-answer {
+	@apply text-3xl font-bold text-gray-900 sm:text-4xl;
+}
+
+/* Page title (h1) */
+@utility type-title {
+	@apply text-xl font-bold text-gray-900 sm:text-2xl;
+}
+
+/* Main sections (h2) */
+@utility type-section {
+	@apply text-lg font-semibold text-gray-900 sm:text-xl;
+}
+
+/* Parts of a section (h3) */
+@utility type-subsection {
+	@apply text-base font-semibold text-gray-900;
+}
+
+/* Form labels and captions for groups of controls */
+@utility type-label {
+	@apply text-sm font-medium text-gray-700;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	::before,

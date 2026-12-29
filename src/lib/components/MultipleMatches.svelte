@@ -18,7 +18,7 @@
 	<div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 		<div class="mb-4 flex items-center gap-3">
 			<Palette class="h-5 w-5 text-purple-500" aria-hidden="true" />
-			<h3 class="text-lg font-semibold text-gray-900">Closest Matches</h3>
+			<h2 class="type-section">Closest Matches</h2>
 			<span class="text-sm text-gray-600">
 				({matches.length} options)
 			</span>
@@ -41,7 +41,7 @@
 						class="mb-2 h-10 w-full rounded-md border border-gray-200 sm:h-12"
 						style="background-color: {match.color.hex};"
 					></div>
-					<p class="truncate text-xs font-medium text-gray-900" translate="no">
+					<p class="truncate text-sm font-medium text-gray-900" translate="no">
 						{match.color.name}
 					</p>
 					<p class="text-xs text-gray-600">

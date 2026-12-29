@@ -1,16 +1,13 @@
 <script>
 	import { resolve } from '$app/paths';
 	import {
-		BookHeart,
 		BookOpen,
-		Bubbles,
 		ExternalLink,
 		GitGraph,
 		Heart,
 		Palette,
 		Share2,
-		Sparkles,
-		ToolCase
+		Sparkles
 	} from 'lucide-svelte';
 </script>
 
@@ -21,9 +18,7 @@
 		<div class="grid gap-8 md:grid-cols-3 md:gap-12">
 			<!-- About Section -->
 			<div>
-				<h2 class="mb-3 flex items-center gap-2 text-lg font-semibold text-gray-900 sm:mb-4">
-					<ToolCase class="h-6 w-6 text-blue-600" aria-hidden="true" /> About This Tool
-				</h2>
+				<h2 class="mb-3 text-sm font-semibold text-gray-900">About This Tool</h2>
 				<p class="text-sm leading-relaxed text-gray-600">
 					Tailwind Color Matcher compares colors with CIEDE2000, a formula based on how people see
 					color differences, to find the closest Tailwind color.
@@ -32,28 +27,26 @@
 
 			<!-- Features Section -->
 			<div>
-				<h2 class="mb-3 flex items-center gap-2 text-lg font-semibold text-gray-900 sm:mb-4">
-					<Bubbles class="h-6 w-6 text-purple-600" aria-hidden="true" /> Features
-				</h2>
+				<h2 class="mb-3 text-sm font-semibold text-gray-900">Features</h2>
 				<ul class="flex flex-col gap-2 text-sm text-gray-600">
 					<li class="flex items-center gap-2">
-						<Sparkles class="h-4 w-4 flex-shrink-0 text-blue-500" aria-hidden="true" />
+						<Sparkles class="h-4 w-4 flex-shrink-0 text-gray-500" aria-hidden="true" />
 						<span>Matching based on how colors look</span>
 					</li>
 					<li class="flex items-center gap-2">
-						<Palette class="h-4 w-4 flex-shrink-0 text-purple-500" aria-hidden="true" />
+						<Palette class="h-4 w-4 flex-shrink-0 text-gray-500" aria-hidden="true" />
 						<span>Multiple color suggestions</span>
 					</li>
 					<li class="flex items-center gap-2">
-						<Share2 class="h-4 w-4 flex-shrink-0 text-green-500" aria-hidden="true" />
+						<Share2 class="h-4 w-4 flex-shrink-0 text-gray-500" aria-hidden="true" />
 						<span>One-click class copying</span>
 					</li>
 					<li class="flex items-center gap-2">
-						<BookOpen class="h-4 w-4 flex-shrink-0 text-orange-500" aria-hidden="true" />
+						<BookOpen class="h-4 w-4 flex-shrink-0 text-gray-500" aria-hidden="true" />
 						<span>Side-by-side color previews</span>
 					</li>
 					<li class="flex items-center gap-2">
-						<GitGraph class="h-4 w-4 flex-shrink-0 text-indigo-500" aria-hidden="true" />
+						<GitGraph class="h-4 w-4 flex-shrink-0 text-gray-500" aria-hidden="true" />
 						<span>Shareable color URLs</span>
 					</li>
 				</ul>
@@ -61,9 +54,7 @@
 
 			<!-- Resources Section -->
 			<div>
-				<h2 class="mb-3 flex items-center gap-2 text-lg font-semibold text-gray-900 sm:mb-4">
-					<BookHeart class="h-6 w-6 text-red-600" aria-hidden="true" /> Resources
-				</h2>
+				<h2 class="mb-3 text-sm font-semibold text-gray-900">Resources</h2>
 				<ul class="flex flex-col gap-2 text-sm text-gray-600">
 					<li>
 						<a

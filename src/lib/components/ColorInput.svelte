@@ -28,7 +28,7 @@
 </script>
 
 <div class="space-y-2">
-	<label for="color-input" class="block text-sm font-medium text-gray-700">Color</label>
+	<label for="color-input" class="block type-label">Color</label>
 
 	<div class="relative">
 		<input
@@ -79,7 +79,7 @@
 		{/if}
 	</div>
 
-	<p id="color-input-help" class="mt-1 text-xs text-gray-600">
+	<p id="color-input-help" class="mt-1 text-sm text-gray-600">
 		Hex, RGB, HSL or OKLCH. You can also paste code, such as
 		<code class="rounded bg-gray-100 px-1 font-mono whitespace-nowrap">bg-[#FF5733]</code> or
 		<code class="rounded bg-gray-100 px-1 font-mono whitespace-nowrap">color: #FF5733;</code>.

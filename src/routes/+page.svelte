@@ -155,11 +155,11 @@
 				>
 					<Palette class="h-6 w-6 text-white sm:h-8 sm:w-8" aria-hidden="true" />
 				</div>
-				<h1 class="text-xl font-bold text-gray-900 sm:text-3xl">Tailwind Color Matcher</h1>
+				<h1 class="type-title">Tailwind Color Matcher</h1>
 			</div>
-			<p class="mx-auto mb-3 max-w-2xl text-sm text-balance text-gray-600 sm:mb-6 sm:text-lg">
-				Find the closest <strong>Tailwind CSS color</strong> to any hex, RGB, HSL or OKLCH color, then
-				copy the class you need.
+			<p class="mx-auto mb-3 max-w-2xl text-sm text-balance text-gray-600 sm:mb-6 sm:text-base">
+				Find the closest Tailwind CSS color to any hex, RGB, HSL or OKLCH color, then copy the class
+				you need.
 			</p>
 
 			<!-- Action buttons for better engagement -->
@@ -208,7 +208,7 @@
 
 				<!-- Example Colors -->
 				<div class="mt-4 sm:mt-6">
-					<h3 class="mb-2 text-sm font-medium text-gray-700 sm:mb-3">Example Colors</h3>
+					<h3 class="mb-2 type-label sm:mb-3">Example Colors</h3>
 					<div
 						class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-6"
 						role="group"
@@ -237,8 +237,7 @@
 
 			<!-- Results Section -->
 			{#if validatedColor}
-				<section class="space-y-4 sm:space-y-6" aria-labelledby="results-section">
-					<h2 id="results-section" class="sr-only">Color Match Results</h2>
+				<section class="space-y-4 sm:space-y-6" aria-labelledby="matched-color">
 					{#if selectedMatch}
 						<ColorMatch
 							originalColor={validatedColor}

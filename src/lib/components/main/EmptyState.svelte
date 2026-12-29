@@ -17,9 +17,7 @@
 	>
 		<Sparkles class="h-8 w-8 text-indigo-400" aria-hidden="true" />
 	</div>
-	<h2 id="ready-to-match" class="mb-2 text-xl font-bold text-gray-800 sm:text-2xl">
-		Ready to Match Colors
-	</h2>
+	<h2 id="ready-to-match" class="mb-2 type-section">Ready to Match Colors</h2>
 	<p class="mx-auto mb-6 max-w-md leading-relaxed text-gray-600 sm:mb-8">
 		Enter a color above, or try one of the examples.
 	</p>
@@ -30,7 +28,7 @@
 		<div
 			class="rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:shadow-md sm:p-6"
 		>
-			<h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-gray-900">
+			<h3 class="mb-4 flex items-center gap-2 type-subsection">
 				<CircleCheck class="h-5 w-5 text-green-500" aria-hidden="true" /> How It Works
 			</h3>
 			<ul class="space-y-3 text-sm text-gray-600">
@@ -62,7 +60,7 @@
 		<div
 			class="rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:shadow-md sm:p-6"
 		>
-			<h3 class="mb-4 flex items-center gap-2 text-lg font-semibold text-gray-900">
+			<h3 class="mb-4 flex items-center gap-2 type-subsection">
 				<User class="h-5 w-5 text-indigo-500" aria-hidden="true" /> Perfect For
 			</h3>
 			<ul class="space-y-3 text-sm text-gray-600">

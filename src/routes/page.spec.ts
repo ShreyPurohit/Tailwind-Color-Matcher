@@ -77,6 +77,6 @@ describe('server-rendered page', () => {
 		const { body } = renderPage('');
 
 		expect(body).toContain('Ready to Match Colors');
-		expect(body).not.toContain('Color Match Results');
+		expect(body).not.toContain('Closest Matches');
 	});
 });
