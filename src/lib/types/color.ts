@@ -14,5 +14,7 @@ export interface ColorMatch {
 
 export interface ColorMatchProps {
 	originalColor: string;
+	/** Percentage, only set when the original color is partly transparent */
+	opacity?: number;
 	match: ColorMatch;
 }

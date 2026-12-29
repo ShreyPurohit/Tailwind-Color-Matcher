@@ -24,11 +24,9 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# Block AI training crawlers if desired (optional)
+# Block AI training crawlers. ChatGPT-User is left out on purpose:
+# it opens pages when someone asks ChatGPT about them.
 User-agent: GPTBot
-Disallow: /
-
-User-agent: ChatGPT-User
 Disallow: /
 
 User-agent: CCBot

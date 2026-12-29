@@ -36,4 +36,11 @@ describe('crawler files', () => {
 
 		expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
 	});
+
+	it('block AI training but not visits from ChatGPT users', async () => {
+		const robots = await (await getRobots({} as never)).text();
+
+		expect(robots).toContain('User-agent: GPTBot\nDisallow: /');
+		expect(robots).not.toContain('User-agent: ChatGPT-User');
+	});
 });

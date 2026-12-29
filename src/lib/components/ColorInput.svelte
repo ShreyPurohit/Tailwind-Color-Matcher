@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { CircleAlert } from 'lucide-svelte';
-	import { extractHexColor } from '#lib/utils/colorValidation.ts';
+	import { parseColor } from '#lib/utils/colorParsing.ts';
 
 	// Props (bound from parent)
 	let {
@@ -10,14 +10,14 @@
 	}: { value: string; isValidInput: boolean; inputError: string | undefined } = $props();
 
 	// The color picker only accepts complete hex colors
-	const pickerColor = $derived(extractHexColor(value) ?? '#FFFFFF');
+	const pickerColor = $derived(parseColor(value)?.hex ?? '#FFFFFF');
 
 	// A pasted color replaces the current value. Anything else pastes normally.
 	const handlePaste = (e: ClipboardEvent) => {
-		const pastedColor = extractHexColor(e.clipboardData?.getData('text') ?? '');
-		if (!pastedColor) return;
+		const pastedText = e.clipboardData?.getData('text').trim() ?? '';
+		if (!parseColor(pastedText)) return;
 		e.preventDefault();
-		value = pastedColor;
+		value = pastedText;
 	};
 
 	// Color picker change handler
@@ -27,8 +27,8 @@
 	};
 </script>
 
-<div class="space-y-2 px-4 sm:px-0">
-	<label for="color-input" class="block text-sm font-medium text-gray-700">Hex Color</label>
+<div class="space-y-2">
+	<label for="color-input" class="block type-label">Color</label>
 
 	<div class="relative">
 		<input
@@ -41,7 +41,7 @@
 				inputError && value && 'border-red-500 bg-red-50 text-red-900'
 			]}
 			onpaste={handlePaste}
-			placeholder="#FFFFFF or FFFFFF"
+			placeholder="bg-[#54A0FF]"
 			inputmode="text"
 			autocomplete="off"
 			autocorrect="off"
@@ -79,9 +79,9 @@
 		{/if}
 	</div>
 
-	<p id="color-input-help" class="mt-1 text-xs text-gray-600">
-		Six digits, with or without the #. For example,
-		<code class="rounded bg-gray-100 px-1 font-mono">#FF5733</code> or
-		<code class="rounded bg-gray-100 px-1 font-mono">FF5733</code>.
+	<p id="color-input-help" class="mt-1 text-sm text-gray-600">
+		Hex, RGB, HSL or OKLCH. You can also paste code, such as
+		<code class="rounded bg-gray-100 px-1 font-mono whitespace-nowrap">bg-[#FF5733]</code> or
+		<code class="rounded bg-gray-100 px-1 font-mono whitespace-nowrap">color: #FF5733;</code>.
 	</p>
 </div>

@@ -58,17 +58,25 @@ describe('server-rendered page', () => {
 		expect(unnamed).toEqual([]);
 	});
 
+	it('keeps transparency in the classes and the shared link', () => {
+		const { body, head } = renderPage('bg-[#54A0FF]/50');
+
+		expect(body).toContain('bg-blue-400/50');
+		expect(body).toContain('border-blue-400/50');
+		expect(head).toContain('?color=%2354A0FF80');
+	});
+
 	it('connects an error to the input', () => {
 		const { body } = renderPage('#12');
 
 		expect(body).toContain('aria-invalid="true"');
-		expect(body).toMatch(/id="color-input-error"[^>]*>.*Enter a six-digit hex color/s);
+		expect(body).toMatch(/id="color-input-error"[^>]*>.*No color found/s);
 	});
 
 	it('shows the empty state without a color', () => {
 		const { body } = renderPage('');
 
 		expect(body).toContain('Ready to Match Colors');
-		expect(body).not.toContain('Color Match Results');
+		expect(body).not.toContain('Closest Matches');
 	});
 });
