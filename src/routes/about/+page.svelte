@@ -14,13 +14,13 @@
 	<div class="container mx-auto max-w-4xl px-4 py-5 sm:py-8">
 		<!-- Header -->
 		<header class="mb-6 text-center sm:mb-12">
-			<div class="mb-3 flex items-center justify-center gap-3 sm:mb-6">
+			<div class="mb-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:mb-6">
 				<div
 					class="flex-shrink-0 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 p-2 sm:p-3"
 				>
 					<Palette class="h-6 w-6 text-white sm:h-8 sm:w-8" aria-hidden="true" />
 				</div>
-				<h1 class="type-title">About Tailwind Color Matcher</h1>
+				<h1 class="type-title text-balance">About Tailwind Color Matcher</h1>
 			</div>
 			<p class="mx-auto max-w-2xl text-sm text-balance text-gray-600 sm:text-base">
 				How the closest Tailwind CSS color is found

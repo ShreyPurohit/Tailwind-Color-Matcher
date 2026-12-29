@@ -6,13 +6,13 @@
  * text-sm inside the tool, text-xs only for badges and small counts.
  */
 
-/* The matched color. Nothing else on the page should be this large. */
-@utility type-answer {
-	@apply text-3xl font-bold text-gray-900 sm:text-4xl;
+/* Page title (h1). Nothing else on the page should be this large. */
+@utility type-title {
+	@apply text-2xl font-bold text-gray-900 sm:text-3xl;
 }
 
-/* Page title (h1) */
-@utility type-title {
+/* The matched color, second only to the page title */
+@utility type-answer {
 	@apply text-xl font-bold text-gray-900 sm:text-2xl;
 }
 
