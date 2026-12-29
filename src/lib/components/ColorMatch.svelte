@@ -53,17 +53,17 @@
 {/snippet}
 
 {#snippet swatch(title: string, hex: string)}
-	<div class="space-y-3">
-		<h4 class="font-medium text-gray-700">{title}</h4>
+	<div class="min-w-0 space-y-2 sm:space-y-3">
+		<h4 class="text-sm font-medium text-gray-700 sm:text-base">{title}</h4>
 		<div
-			class="h-24 w-full rounded-lg border-2 border-gray-200 shadow-inner"
+			class="h-20 w-full rounded-lg border-2 border-gray-200 shadow-inner sm:h-24"
 			style="background-color: {hex}"
 		></div>
 		<button
 			type="button"
 			onclick={() => copyToClipboard(hex)}
 			aria-label="Copy {hex}"
-			class="flex w-full items-center justify-between rounded-lg bg-gray-50 px-3 py-2 font-mono text-sm text-gray-700 transition-colors hover:bg-gray-100"
+			class="flex w-full items-center justify-between rounded-lg bg-gray-50 px-3 py-3 font-mono text-sm text-gray-700 transition-colors hover:bg-gray-100 sm:py-2"
 			translate="no"
 		>
 			{hex}
@@ -72,7 +72,7 @@
 	</div>
 {/snippet}
 
-<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+<div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 	<p class="text-sm text-gray-600">Tailwind color</p>
 	<div class="mt-1 mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
 		<div class="flex items-center gap-1">
@@ -81,7 +81,7 @@
 				type="button"
 				onclick={() => copyToClipboard(match.color.name)}
 				aria-label="Copy {match.color.name}"
-				class="rounded-lg p-2 transition-colors hover:bg-gray-100"
+				class="rounded-lg p-3 transition-colors hover:bg-gray-100 sm:p-2"
 			>
 				{@render copyIcon(match.color.name)}
 			</button>
@@ -132,12 +132,12 @@
 		</p>
 	{/if}
 
-	<div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+	<div class="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-6">
 		{@render swatch('Your Color', originalColor)}
 		{@render swatch('Tailwind Match', match.color.hex)}
 	</div>
 
-	<div class="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600">
+	<div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600 sm:mt-6">
 		<p>Color distance (CIEDE2000): {match.distance.toFixed(2)}. Lower is closer.</p>
 		<a
 			href="https://tailwindcss.com/docs/colors"
