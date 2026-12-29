@@ -2,11 +2,13 @@
 	import type { ColorMatchProps } from '#lib/types/color.ts';
 	import { Check, Copy, ExternalLink } from 'lucide-svelte';
 
-	let { originalColor, match }: ColorMatchProps = $props();
+	let { originalColor, opacity, match }: ColorMatchProps = $props();
 
 	// Full class names, so each one can be copied with a single click
 	const classNames = $derived(
-		['bg', 'text', 'border'].map((utility) => `${utility}-${match.color.name}`)
+		['bg', 'text', 'border'].map(
+			(utility) => `${utility}-${match.color.name}${opacity === undefined ? '' : `/${opacity}`}`
+		)
 	);
 
 	let copiedText = $state<string | null>(null);
@@ -117,6 +119,12 @@
 			Copied {copiedText}
 		{/if}
 	</p>
+
+	{#if opacity !== undefined}
+		<p class="mt-3 text-sm text-gray-600">
+			Your color's {opacity}% opacity is included in the classes. Colors are compared without it.
+		</p>
+	{/if}
 
 	{#if match.color.minVersion}
 		<p class="mt-3 text-sm text-gray-600">

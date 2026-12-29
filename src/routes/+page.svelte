@@ -15,7 +15,7 @@
 	import type { PageData } from './$types';
 
 	import { findMultipleMatches } from '#lib/utils/colorMatching.ts';
-	import { extractHexColor } from '#lib/utils/colorValidation.ts';
+	import { parseColor } from '#lib/utils/colorParsing.ts';
 	import { exampleColors } from '#lib/utils/constants.ts';
 
 	let { data }: { data: PageData } = $props();
@@ -27,8 +27,10 @@
 
 	// Step 2: Derived reactive values
 
-	// validatedColor updates automatically whenever inputValue changes
-	const validatedColor = $derived(inputValue.trim() ? extractHexColor(inputValue) : null);
+	const parsedColor = $derived(parseColor(inputValue));
+	const validatedColor = $derived(parsedColor?.hex ?? null);
+	// Keeps transparency, so shared links give the same classes
+	const linkValue = $derived(parsedColor?.linkValue ?? null);
 
 	// Derived rather than set in an effect, so the server renders matches for shared links
 	const matches = $derived(validatedColor ? findMultipleMatches(validatedColor, 8) : []);
@@ -41,7 +43,9 @@
 
 	// inputError message
 	const inputError = $derived(
-		inputValue.trim() && !isValidInput ? 'Enter a six-digit hex color, such as #FF5733' : undefined
+		inputValue.trim() && !isValidInput
+			? 'No color found. Try #FF5733, rgb(255 87 51) or bg-[#FF5733]'
+			: undefined
 	);
 
 	// Dynamic background style based on validated color
@@ -54,9 +58,9 @@
 
 	// Update URL when color changes for better SEO and sharing
 	$effect(() => {
-		if (validatedColor && validatedColor !== data.initialColor) {
+		if (linkValue && linkValue !== data.initialColor) {
 			const { searchParams } = new URL(data.url);
-			searchParams.set('color', validatedColor);
+			searchParams.set('color', linkValue);
 			goto(resolve(`/?${searchParams}`), {
 				replace: true,
 				reset: false
@@ -77,10 +81,10 @@
 	let shareStatus = $state('');
 
 	async function shareColor() {
-		if (!validatedColor) return;
+		if (!linkValue) return;
 
 		const url = new URL(data.url);
-		url.searchParams.set('color', validatedColor);
+		url.searchParams.set('color', linkValue);
 		const shareUrl = url.toString();
 
 		shareStatus = '';
@@ -108,12 +112,12 @@
 		title={`Tailwind Color Matcher | ${validatedColor} → ${selectedMatch.color.name}`}
 		description={`Convert ${validatedColor} to Tailwind CSS color ${selectedMatch.color.name} (${selectedMatch.color.hex}). ${selectedMatch.similarity.toFixed(1)}% similarity match with class name ${selectedMatch.color.className}.`}
 		path="/"
-		sharePath={`/?color=${encodeURIComponent(validatedColor)}`}
+		sharePath={`/?color=${encodeURIComponent(linkValue ?? validatedColor)}`}
 	/>
 {:else}
 	<Seo
 		title="Tailwind Color Matcher | Convert HEX to Tailwind CSS Colors"
-		description="Find the closest Tailwind CSS color to any hex color code. Free online tool with similarity percentages and class names, for developers and designers."
+		description="Find the closest Tailwind CSS color to any hex, RGB, HSL or OKLCH color. Free online tool with similarity percentages and class names, for developers and designers."
 		path="/"
 	/>
 {/if}
@@ -152,8 +156,8 @@
 				<h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">Tailwind Color Matcher</h1>
 			</div>
 			<p class="mx-auto mb-6 max-w-2xl text-base text-balance text-gray-600 sm:text-lg">
-				Find the closest <strong>Tailwind CSS color</strong> to any hex color, then copy the class you
-				need.
+				Find the closest <strong>Tailwind CSS color</strong> to any hex, RGB, HSL or OKLCH color, then
+				copy the class you need.
 			</p>
 
 			<!-- Action buttons for better engagement -->
@@ -230,7 +234,11 @@
 				<section class="space-y-6" aria-labelledby="results-section">
 					<h2 id="results-section" class="sr-only">Color Match Results</h2>
 					{#if selectedMatch}
-						<ColorMatch originalColor={validatedColor} match={selectedMatch} />
+						<ColorMatch
+							originalColor={validatedColor}
+							opacity={parsedColor?.opacity}
+							match={selectedMatch}
+						/>
 						<MultipleMatches
 							{matches}
 							onSelectMatch={(match) => handleSelectMatch(match)}

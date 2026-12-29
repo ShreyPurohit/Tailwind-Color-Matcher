@@ -1,10 +1,22 @@
 # Tailwind Color Matcher
 
-Find the closest Tailwind CSS color to any hex color, then copy the class you need.
+Find the closest Tailwind CSS color to any hex, RGB, HSL or OKLCH color, then copy the class you need.
 
 **[Open the app](https://hextotailwind.vercel.app/)**
 
-For example, `#54A0FF` is closest to `blue-400`, so you can copy `bg-blue-400`, `text-blue-400` or `border-blue-400`.
+## Why
+
+Some Tailwind projects end up full of hard-coded colors:
+
+```html
+<button class="bg-[#54A0FF]">Save</button>
+```
+
+A new team member can't tell what `#54A0FF` is for, and slightly different values spread through the code. Paste that class here and you get the closest named color to use instead:
+
+```html
+<button class="bg-blue-400">Save</button>
+```
 
 ## Features
 
@@ -14,7 +26,18 @@ For example, `#54A0FF` is closest to `blue-400`, so you can copy `bg-blue-400`, 
 - Marks colors that need a newer version than Tailwind CSS v4.0
 - Keeps the color in the address, so you can share a link to a result
 
-Colors are entered as six-digit hex values, with or without the `#`.
+## What you can enter
+
+| Format         | Examples                                                    |
+| -------------- | ----------------------------------------------------------- |
+| Hex            | `#54A0FF`, `54A0FF`, `#fff`, `#54A0FF80`                    |
+| RGB            | `rgb(84, 160, 255)`, `rgb(84 160 255 / 50%)`                |
+| HSL            | `hsl(213, 100%, 66%)`                                       |
+| OKLCH          | `oklch(70.7% 0.165 254.624)`                                |
+| Tailwind class | `bg-[#54A0FF]`, `text-[rgb(84_160_255)]`, `bg-[#54A0FF]/50` |
+| CSS            | `color: #54A0FF;`                                           |
+
+If the text contains several colors, the first one is used. Transparency isn't part of the comparison, but it is kept in the classes: `bg-[#54A0FF]/50` gives `bg-blue-400/50`.
 
 ## How matching works
 
@@ -55,6 +78,7 @@ Then open <http://localhost:5173>.
 | `src/routes/+page.svelte`         | The matcher page                             |
 | `src/routes/about/+page.svelte`   | The about page                               |
 | `src/lib/components/`             | Input, result card, other matches, page tags |
+| `src/lib/utils/colorParsing.ts`   | Reading colors from text                     |
 | `src/lib/utils/colorMatching.ts`  | Distance calculation and ranking             |
 | `src/lib/utils/tailwindColors.ts` | The Tailwind palette                         |
 

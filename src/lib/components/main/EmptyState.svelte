@@ -19,7 +19,7 @@
 	</div>
 	<h2 id="ready-to-match" class="mb-2 text-2xl font-bold text-gray-800">Ready to Match Colors</h2>
 	<p class="mx-auto mb-8 max-w-md leading-relaxed text-gray-600">
-		Enter a hex color above, or try one of the examples.
+		Enter a color above, or try one of the examples.
 	</p>
 
 	<!-- Cards -->
@@ -35,9 +35,9 @@
 				<li class="flex items-start gap-2">
 					<Hash class="mt-1 h-4 w-4 text-blue-500" aria-hidden="true" />
 					<span
-						>Enter any hex color code (e.g., <code
-							class="rounded bg-gray-100 px-1 font-mono text-gray-800">#FF5733</code
-						>)</span
+						>Enter a color, or paste a class such as <code
+							class="rounded bg-gray-100 px-1 font-mono text-gray-800">bg-[#FF5733]</code
+						></span
 					>
 				</li>
 				<li class="flex items-start gap-2">
@@ -65,11 +65,11 @@
 			<ul class="space-y-3 text-sm text-gray-600">
 				<li class="flex items-start gap-2">
 					<Monitor class="mt-1 h-4 w-4 text-blue-500" aria-hidden="true" />
-					<span>Web developers using Tailwind CSS</span>
+					<span>Replacing hard-coded colors with Tailwind classes</span>
 				</li>
 				<li class="flex items-start gap-2">
 					<User class="mt-1 h-4 w-4 text-indigo-500" aria-hidden="true" />
-					<span>UI/UX designers maintaining consistency</span>
+					<span>Keeping colors consistent across a project</span>
 				</li>
 				<li class="flex items-start gap-2">
 					<Code class="mt-1 h-4 w-4 text-purple-600" aria-hidden="true" />

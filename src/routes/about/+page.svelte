@@ -62,7 +62,7 @@
 									class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-600"
 									>1</span
 								>
-								<span>Your hex color is checked</span>
+								<span>Your color is read from what you enter or paste</span>
 							</li>
 							<li class="flex items-start gap-2">
 								<span
